@@ -1,0 +1,42 @@
+[workspace]
+name = "robot-following-ros2"
+version = "0.1.0"
+channels = ["https://prefix.dev/conda-forge", "https://prefix.dev/robostack-humble"]
+# The compatible libudev1 and realtime-tools builds need glibc 2.34. Bookworm has 2.36.
+platforms = [{ name = "pi-bookworm", subdir = "linux-aarch64", glibc = "2.34" }]
+
+[dependencies]
+ros-humble-ros-base = "*"
+ros-humble-controller-manager = "*"
+ros-humble-hardware-interface = "*"
+ros-humble-forward-command-controller = "*"
+ros-humble-joint-state-broadcaster = "*"
+ros-humble-ros2controlcli = "*"
+pybind11 = "*"
+cmake = "*"
+make = "*"
+cxx-compiler = "*"
+ros-humble-realsense2-camera = ">=4.55"
+ros-humble-cv-bridge = "*"
+ros-humble-message-filters = "*"
+ros-humble-rmw-fastrtps-cpp = "*"
+py-opencv = ">=4.8,<5"
+pyserial = ">=3.5,<4"
+numpy = "*"
+
+[activation]
+scripts = ["activate-ros.sh"]
+
+[activation.env]
+ROS_DOMAIN_ID = "42"
+ROS_LOCALHOST_ONLY = "0"
+RMW_IMPLEMENTATION = "rmw_fastrtps_cpp"
+
+[tasks]
+camera = "ros2 launch realsense2_camera rs_launch.py align_depth.enable:=true pointcloud.enable:=true config_file:=./realsense.yaml"
+native-camera = { cmd = "ros2 run human_follower_ros native_camera", depends-on = ["build-control"] }
+follow = "ros2 launch ./follow.launch.py"
+build-control = "bash build-control.sh"
+human-follow = { cmd = "ros2 launch human_follower_ros human_follow.launch.py", depends-on = ["build-control"] }
+robot-model = "ros2 launch ./robot_model.launch.py"
+calibrate-pitch = "python calibrate_rviz_pitch.py"

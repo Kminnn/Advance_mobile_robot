@@ -1,0 +1,5 @@
+<library path="follower_mcu">
+  <class name="follower_mcu_hardware/SerialSystem" type="follower_mcu::SerialSystem" base_class_type="hardware_interface::SystemInterface">
+    <description>USB serial body-velocity interface for the existing follower MCU.</description>
+  </class>
+</library>

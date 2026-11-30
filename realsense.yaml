@@ -1,0 +1,2 @@
+# librealsense 2.57.7 on this Pi reports "Pointcloud (NEON)".
+pointcloud__neon_.enable: true

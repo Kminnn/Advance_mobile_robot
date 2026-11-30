@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>follower_mcu_hardware</name>
+  <version>0.1.0</version>
+  <description>ros2_control system for the differential-drive MCU velocity protocol</description>
+  <maintainer email="palmmy@localhost.local">palmmy</maintainer>
+  <license>Unspecified</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>hardware_interface</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

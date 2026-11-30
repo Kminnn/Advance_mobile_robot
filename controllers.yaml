@@ -1,0 +1,17 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 20
+    body_velocity_controller:
+      type: forward_command_controller/MultiInterfaceForwardCommandController
+    mcu_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+body_velocity_controller:
+  ros__parameters:
+    joint: mcu
+    interface_names: [linear_velocity, angular_velocity, sample_time, hard_stop]
+
+mcu_state_broadcaster:
+  ros__parameters:
+    joints: [mcu]
+    interfaces: [sent_linear_velocity, sent_angular_velocity, fault_hold]
